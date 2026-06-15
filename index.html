@@ -1,560 +1,387 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mini Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me on Mini Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-<style>
+        body {
+            background-color: #FAF6F0;
+            color: #5A4A42;
+            line-height: 1.6;
+        }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-scroll-behavior:smooth;
-}
+        /* Header */
+        header {
+            background-color: #FFFFFF;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(224, 182, 172, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-body{
-background:#000;
-color:white;
-}
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #D4A373;
+            letter-spacing: 2px;
+        }
 
-/* NAVBAR */
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #FFF0ED 0%, #F6DFD7 100%);
+            padding: 60px 5%;
+            text-align: center;
+        }
 
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:20px 8%;
-background:black;
-border-bottom:1px solid #d4a017;
-position:sticky;
-top:0;
-z-index:1000;
-}
+        .hero h1 {
+            font-size: 38px;
+            color: #7A5C53;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
 
-.logo{
-font-size:32px;
-font-weight:bold;
-color:#d4a017;
-}
+        /* Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 5% 10px;
+        }
 
-nav ul{
-display:flex;
-gap:25px;
-list-style:none;
-}
+        .cat-btn {
+            background-color: #FFFFFF;
+            color: #7A5C53;
+            border: 1px solid #E0B6AC;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
 
-nav ul li a{
-color:white;
-text-decoration:none;
-transition:.3s;
-}
+        .cat-btn.active, .cat-btn:hover {
+            background-color: #E0B6AC;
+            color: #FFFFFF;
+        }
 
-nav ul li a:hover{
-color:#d4a017;
-}
+        /* Store Container */
+        .store-container {
+            padding: 30px 5% 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-/* HERO */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
 
-.hero{
-height:90vh;
-display:flex;
-align-items:center;
-padding:0 8%;
-background:
-linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
-url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1400&auto=format&fit=crop');
-background-size:cover;
-background-position:center;
-}
+        /* Product Card */
+        .product-card {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(224, 182, 172, 0.15);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+        }
 
-.hero-content{
-max-width:600px;
-}
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
 
-.hero h1{
-font-size:75px;
-line-height:1.1;
-color:#d4a017;
-}
+        .product-image {
+            width: 100%;
+            height: 230px;
+            background-color: #FFF5F3;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #C0A9A3;
+            font-style: italic;
+        }
 
-.hero p{
-margin-top:20px;
-font-size:20px;
-color:#ddd;
-}
+        .product-name {
+            font-size: 18px;
+            color: #5A4A42;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
 
-.hero-btn{
-display:inline-block;
-margin-top:30px;
-padding:15px 40px;
-border:2px solid #d4a017;
-color:#d4a017;
-text-decoration:none;
-transition:.3s;
-font-size:18px;
-}
+        .product-price {
+            font-size: 16px;
+            color: #D4A373;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
 
-.hero-btn:hover{
-background:#d4a017;
-color:black;
-}
+        .add-cart-btn {
+            background-color: #E0B6AC;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            font-weight: bold;
+        }
 
-/* CATEGORY */
+        .add-cart-btn:hover {
+            background-color: #D4A373;
+        }
 
-.category{
-display:flex;
-justify-content:center;
-gap:20px;
-padding:40px 5%;
-flex-wrap:wrap;
-background:#050505;
-}
+        /* Form Popup Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(90, 74, 66, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
 
-.cat-box{
-border:1px solid #d4a017;
-padding:18px 25px;
-border-radius:12px;
-color:#d4a017;
-}
+        .modal-content {
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
 
-/* PRODUCTS */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #9C847D;
+        }
 
-.title{
-text-align:center;
-font-size:45px;
-margin:60px 0 40px;
-color:#d4a017;
-}
+        .modal h3 {
+            color: #7A5C53;
+            margin-bottom: 5px;
+        }
 
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:30px;
-padding:0 8% 80px;
-}
+        .modal p {
+            font-size: 14px;
+            color: #9C847D;
+            margin-bottom: 20px;
+        }
 
-.card{
-background:#111;
-border:1px solid #d4a017;
-border-radius:18px;
-overflow:hidden;
-transition:.3s;
-}
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
 
-.card:hover{
-transform:translateY(-10px);
-box-shadow:0 0 20px rgba(212,160,23,.4);
-}
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #5A4A42;
+        }
 
-.card img{
-width:100%;
-height:280px;
-object-fit:cover;
-}
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #E0B6AC;
+            border-radius: 8px;
+            background-color: #FAF6F0;
+            color: #5A4A42;
+            outline: none;
+        }
 
-.card-content{
-padding:20px;
-}
+        .form-group textarea {
+            resize: none;
+            height: 80px;
+        }
 
-.card h3{
-color:#d4a017;
-margin-bottom:10px;
-}
+        .submit-btn {
+            background-color: #D4A373;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
 
-.price{
-font-size:24px;
-margin-bottom:18px;
-}
+        .submit-btn:hover {
+            background-color: #E0B6AC;
+        }
 
-.buttons{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-}
-
-button{
-padding:12px 18px;
-border:none;
-cursor:pointer;
-font-weight:bold;
-transition:.3s;
-}
-
-.edit-btn{
-background:#333;
-color:white;
-}
-
-.order-btn{
-background:#d4a017;
-color:black;
-}
-
-button:hover{
-opacity:.85;
-}
-
-/* FEATURES */
-
-.features{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
-padding:50px 8%;
-background:#050505;
-}
-
-.feature{
-border:1px solid #d4a017;
-padding:30px;
-text-align:center;
-border-radius:15px;
-}
-
-.feature h2{
-color:#d4a017;
-margin-bottom:10px;
-}
-
-/* FOOTER */
-
-footer{
-padding:40px;
-text-align:center;
-border-top:1px solid #d4a017;
-color:#999;
-}
-
-</style>
+        /* Footer */
+        footer {
+            background-color: #FFF0ED;
+            padding: 40px 5%;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 1px solid #F6DFD7;
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-
-<nav>
-
-<div class="logo">MINI STORE</div>
-
-<ul>
-<li><a href="#">Home</a></li>
-<li><a href="#jewelry">Jewelry</a></li>
-<li><a href="#cosmetic">Cosmetics</a></li>
-<li><a href="#">Contact</a></li>
-</ul>
-
-</nav>
-
-<!-- HERO -->
-
-<section class="hero">
-
-<div class="hero-content">
-
-<h1>JEWELRY & COSMETIC</h1>
-
-<p>
-Luxury is in every detail ✨
-</p>
-
-<a href="#jewelry" class="hero-btn">
-SHOP NOW
-</a>
-
-</div>
-
-</section>
-
-<!-- CATEGORY -->
-
-<section class="category">
-
-<div class="cat-box">Necklace</div>
-<div class="cat-box">Rings</div>
-<div class="cat-box">Perfume</div>
-<div class="cat-box">Lipstick</div>
-<div class="cat-box">Makeup</div>
-<div class="cat-box">Skin Care</div>
-
-</section>
-
-<!-- JEWELRY -->
-
-<h2 class="title" id="jewelry">
-JEWELRY COLLECTION
-</h2>
-
-<section class="products">
-
-<!-- PRODUCT 1 -->
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1000&auto=format&fit=crop">
-
-<div class="card-content">
-
-<h3 id="name1">Royal Necklace</h3>
-
-<div class="price" id="price1">₹1299</div>
-
-<div class="buttons">
-
-<button class="edit-btn"
-onclick="editProduct('name1','price1')">
-EDIT
-</button>
-
-<button class="order-btn"
-onclick="orderNow(name1.innerText,price1.innerText)">
-ORDER NOW
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- PRODUCT 2 -->
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1000&auto=format&fit=crop">
-
-<div class="card-content">
-
-<h3 id="name2">Golden Ring</h3>
-
-<div class="price" id="price2">₹599</div>
-
-<div class="buttons">
-
-<button class="edit-btn"
-onclick="editProduct('name2','price2')">
-EDIT
-</button>
-
-<button class="order-btn"
-onclick="orderNow(name2.innerText,price2.innerText)">
-ORDER NOW
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- PRODUCT 3 -->
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=1000&auto=format&fit=crop">
-
-<div class="card-content">
-
-<h3 id="name3">Luxury Earrings</h3>
-
-<div class="price" id="price3">₹899</div>
-
-<div class="buttons">
-
-<button class="edit-btn"
-onclick="editProduct('name3','price3')">
-EDIT
-</button>
-
-<button class="order-btn"
-onclick="orderNow(name3.innerText,price3.innerText)">
-ORDER NOW
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- COSMETIC -->
-
-<h2 class="title" id="cosmetic">
-COSMETIC COLLECTION
-</h2>
-
-<section class="products">
-
-<!-- PRODUCT 4 -->
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1000&auto=format&fit=crop">
-
-<div class="card-content">
-
-<h3 id="name4">Luxury Lipstick</h3>
-
-<div class="price" id="price4">₹299</div>
-
-<div class="buttons">
-
-<button class="edit-btn"
-onclick="editProduct('name4','price4')">
-EDIT
-</button>
-
-<button class="order-btn"
-onclick="orderNow(name4.innerText,price4.innerText)">
-ORDER NOW
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- PRODUCT 5 -->
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1000&auto=format&fit=crop">
-
-<div class="card-content">
-
-<h3 id="name5">Glow Face Cream</h3>
-
-<div class="price" id="price5">₹499</div>
-
-<div class="buttons">
-
-<button class="edit-btn"
-onclick="editProduct('name5','price5')">
-EDIT
-</button>
-
-<button class="order-btn"
-onclick="orderNow(name5.innerText,price5.innerText)">
-ORDER NOW
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- PRODUCT 6 -->
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1000&auto=format&fit=crop">
-
-<div class="card-content">
-
-<h3 id="name6">Luxury Perfume</h3>
-
-<div class="price" id="price6">₹799</div>
-
-<div class="buttons">
-
-<button class="edit-btn"
-onclick="editProduct('name6','price6')">
-EDIT
-</button>
-
-<button class="order-btn"
-onclick="orderNow(name6.innerText,price6.innerText)">
-ORDER NOW
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- FEATURES -->
-
-<section class="features">
-
-<div class="feature">
-<h2>FREE SHIPPING</h2>
-<p>On orders above ₹999</p>
-</div>
-
-<div class="feature">
-<h2>PREMIUM QUALITY</h2>
-<p>100% Original Products</p>
-</div>
-
-<div class="feature">
-<h2>SECURE PAYMENT</h2>
-<p>Safe & Secure</p>
-</div>
-
-<div class="feature">
-<h2>24/7 SUPPORT</h2>
-<p>Always here to help</p>
-</div>
-
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-
-© 2026 MINI STORE — ALL RIGHTS RESERVED
-
-</footer>
-
-<script>
-
-/* EDIT PRODUCT */
-
-function editProduct(nameId,priceId){
-
-let newName = prompt("Enter new product name:");
-let newPrice = prompt("Enter new price:");
-
-if(newName){
-document.getElementById(nameId).innerText = newName;
-}
-
-if(newPrice){
-document.getElementById(priceId).innerText = "₹" + newPrice;
-}
-
-}
-
-/* WHATSAPP ORDER */
-
-function orderNow(product,price){
-
-let phone = "918958550249";
-
-let message =
-"🛍️ MINI STORE ORDER\n\n" +
-"Product: " + product + "\n" +
-"Price: " + price + "\n\n" +
-"I want to order this item.";
-
-let url =
-"https://wa.me/" + phone +
-"?text=" + encodeURIComponent(message);
-
-window.open(url,'_blank');
-
-}
-
-</script>
-
+    <header>
+        <div class="logo">ME ON MINI STORE</div>
+    </header>
+
+    <section class="hero">
+        <h1>Glow Every Day</h1>
+        <p>Premium Collection of Me on Cosmetics</p>
+    </section>
+
+    <!-- Categories Filter -->
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterCategory('all')">All Products</button>
+        <button class="cat-btn" onclick="filterCategory('face')">Face</button>
+        <button class="cat-btn" onclick="filterCategory('lips')">Lips</button>
+    </div>
+
+    <main class="store-container">
+        <div class="products-grid">
+            
+            <!-- Product 1 (Face) -->
+            <div class="product-card" data-category="face">
+                <div class="product-image">Me on Primer Image</div>
+                <div class="product-name">Me on Primer</div>
+                <div class="product-price">₹225</div>
+                <button class="add-cart-btn" onclick="openOrderModal('Me on Primer', '₹499')">Add to Cart / Buy</button>
+            </div>
+
+            <!-- Product 2 (Face) -->
+            <div class="product-card" data-category="face">
+                <div class="product-image">Me on Foundation Image</div>
+                <div class="product-name">Me on Foundation</div>
+                <div class="product-price">₹699</div>
+                <button class="add-cart-btn" onclick="openOrderModal('Me on Foundation', '₹699')">Add to Cart / Buy</button>
+            </div>
+
+            <!-- Product 3 (Lips) -->
+            <div class="product-card" data-category="lips">
+                <div class="product-image">Me on Lipstick Image</div>
+                <div class="product-name">Me on Matte Lipstick</div>
+                <div class="product-price">₹349</div>
+                <button class="add-cart-btn" onclick="openOrderModal('Me on Matte Lipstick', '₹349')">Add to Cart / Buy</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Order Form Modal Popup -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeOrderModal()">&times;</span>
+            <h3>Checkout Details</h3>
+            <p id="selectedProductDetails" style="font-weight: bold; color: #D4A373;"></p>
+            
+            <div class="form-group">
+                <label>Aapka Naam (Your Name)</label>
+                <input type="text" id="custName" placeholder="Enter your name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea id="custAddress" placeholder="Enter complete delivery address" required></textarea>
+            </div>
+            
+            <button class="submit-btn" onclick="sendWhatsAppOrder()">Confirm Order on WhatsApp</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Me on Mini Store. All Rights Reserved.</p>
+        <p>Contact: +91 7078146776</p>
+    </footer>
+
+    <script>
+        let currentProduct = "";
+        let currentPrice = "";
+        const myWhatsAppNumber = "917078146776"; // Aapka number international format mein
+
+        // Open Modal
+        function openOrderModal(name, price) {
+            currentProduct = name;
+            currentPrice = price;
+            document.getElementById('selectedProductDetails').innerText = `${name} - ${price}`;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        // Close Modal
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            document.getElementById('custName').value = '';
+            document.getElementById('custAddress').value = '';
+        }
+
+        // Send Details to WhatsApp
+        function sendWhatsAppOrder() {
+            const name = document.getElementById('custName').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+
+            if(name === "" || address === "") {
+                alert("Please fill in your Name and Address.");
+                return;
+            }
+
+            // Text structuring for WhatsApp message
+            const message = `Hello! I want to order from your store:%0A%0A` +
+                            `*Product:* ${currentProduct}%0A` +
+                            `*Price:* ${currentPrice}%0A%0A` +
+                            `*Customer Details:*%0A` +
+                            `• Name: ${name}%0A` +
+                            `• Delivery Address: ${address}`;
+
+            const whatsappUrl = `https://wa.me/${myWhatsAppNumber}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            closeOrderModal();
+        }
+
+        // Category Filter Logic
+        function filterCategory(category) {
+            // Update active button styling
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
