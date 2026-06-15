@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Store</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#000;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:black;
+border-bottom:1px solid #d4a017;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+color:#d4a017;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#d4a017;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+padding:0 8%;
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1400&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.hero-content{
+max-width:600px;
+}
+
+.hero h1{
+font-size:75px;
+line-height:1.1;
+color:#d4a017;
+}
+
+.hero p{
+margin-top:20px;
+font-size:20px;
+color:#ddd;
+}
+
+.hero-btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 40px;
+border:2px solid #d4a017;
+color:#d4a017;
+text-decoration:none;
+transition:.3s;
+font-size:18px;
+}
+
+.hero-btn:hover{
+background:#d4a017;
+color:black;
+}
+
+/* CATEGORY */
+
+.category{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:40px 5%;
+flex-wrap:wrap;
+background:#050505;
+}
+
+.cat-box{
+border:1px solid #d4a017;
+padding:18px 25px;
+border-radius:12px;
+color:#d4a017;
+}
+
+/* PRODUCTS */
+
+.title{
+text-align:center;
+font-size:45px;
+margin:60px 0 40px;
+color:#d4a017;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+padding:0 8% 80px;
+}
+
+.card{
+background:#111;
+border:1px solid #d4a017;
+border-radius:18px;
+overflow:hidden;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px rgba(212,160,23,.4);
+}
+
+.card img{
+width:100%;
+height:280px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card h3{
+color:#d4a017;
+margin-bottom:10px;
+}
+
+.price{
+font-size:24px;
+margin-bottom:18px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+button{
+padding:12px 18px;
+border:none;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+.edit-btn{
+background:#333;
+color:white;
+}
+
+.order-btn{
+background:#d4a017;
+color:black;
+}
+
+button:hover{
+opacity:.85;
+}
+
+/* FEATURES */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:50px 8%;
+background:#050505;
+}
+
+.feature{
+border:1px solid #d4a017;
+padding:30px;
+text-align:center;
+border-radius:15px;
+}
+
+.feature h2{
+color:#d4a017;
+margin-bottom:10px;
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+border-top:1px solid #d4a017;
+color:#999;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">MINI STORE</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#jewelry">Jewelry</a></li>
+<li><a href="#cosmetic">Cosmetics</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>JEWELRY & COSMETIC</h1>
+
+<p>
+Luxury is in every detail ✨
+</p>
+
+<a href="#jewelry" class="hero-btn">
+SHOP NOW
+</a>
+
+</div>
+
+</section>
+
+<!-- CATEGORY -->
+
+<section class="category">
+
+<div class="cat-box">Necklace</div>
+<div class="cat-box">Rings</div>
+<div class="cat-box">Perfume</div>
+<div class="cat-box">Lipstick</div>
+<div class="cat-box">Makeup</div>
+<div class="cat-box">Skin Care</div>
+
+</section>
+
+<!-- JEWELRY -->
+
+<h2 class="title" id="jewelry">
+JEWELRY COLLECTION
+</h2>
+
+<section class="products">
+
+<!-- PRODUCT 1 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1000&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3 id="name1">Royal Necklace</h3>
+
+<div class="price" id="price1">₹1299</div>
+
+<div class="buttons">
+
+<button class="edit-btn"
+onclick="editProduct('name1','price1')">
+EDIT
+</button>
+
+<button class="order-btn"
+onclick="orderNow(name1.innerText,price1.innerText)">
+ORDER NOW
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1000&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3 id="name2">Golden Ring</h3>
+
+<div class="price" id="price2">₹599</div>
+
+<div class="buttons">
+
+<button class="edit-btn"
+onclick="editProduct('name2','price2')">
+EDIT
+</button>
+
+<button class="order-btn"
+onclick="orderNow(name2.innerText,price2.innerText)">
+ORDER NOW
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=1000&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3 id="name3">Luxury Earrings</h3>
+
+<div class="price" id="price3">₹899</div>
+
+<div class="buttons">
+
+<button class="edit-btn"
+onclick="editProduct('name3','price3')">
+EDIT
+</button>
+
+<button class="order-btn"
+onclick="orderNow(name3.innerText,price3.innerText)">
+ORDER NOW
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COSMETIC -->
+
+<h2 class="title" id="cosmetic">
+COSMETIC COLLECTION
+</h2>
+
+<section class="products">
+
+<!-- PRODUCT 4 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1000&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3 id="name4">Luxury Lipstick</h3>
+
+<div class="price" id="price4">₹299</div>
+
+<div class="buttons">
+
+<button class="edit-btn"
+onclick="editProduct('name4','price4')">
+EDIT
+</button>
+
+<button class="order-btn"
+onclick="orderNow(name4.innerText,price4.innerText)">
+ORDER NOW
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 5 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1000&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3 id="name5">Glow Face Cream</h3>
+
+<div class="price" id="price5">₹499</div>
+
+<div class="buttons">
+
+<button class="edit-btn"
+onclick="editProduct('name5','price5')">
+EDIT
+</button>
+
+<button class="order-btn"
+onclick="orderNow(name5.innerText,price5.innerText)">
+ORDER NOW
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 6 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1000&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3 id="name6">Luxury Perfume</h3>
+
+<div class="price" id="price6">₹799</div>
+
+<div class="buttons">
+
+<button class="edit-btn"
+onclick="editProduct('name6','price6')">
+EDIT
+</button>
+
+<button class="order-btn"
+onclick="orderNow(name6.innerText,price6.innerText)">
+ORDER NOW
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<div class="feature">
+<h2>FREE SHIPPING</h2>
+<p>On orders above ₹999</p>
+</div>
+
+<div class="feature">
+<h2>PREMIUM QUALITY</h2>
+<p>100% Original Products</p>
+</div>
+
+<div class="feature">
+<h2>SECURE PAYMENT</h2>
+<p>Safe & Secure</p>
+</div>
+
+<div class="feature">
+<h2>24/7 SUPPORT</h2>
+<p>Always here to help</p>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 MINI STORE — ALL RIGHTS RESERVED
+
+</footer>
+
+<script>
+
+/* EDIT PRODUCT */
+
+function editProduct(nameId,priceId){
+
+let newName = prompt("Enter new product name:");
+let newPrice = prompt("Enter new price:");
+
+if(newName){
+document.getElementById(nameId).innerText = newName;
+}
+
+if(newPrice){
+document.getElementById(priceId).innerText = "₹" + newPrice;
+}
+
+}
+
+/* WHATSAPP ORDER */
+
+function orderNow(product,price){
+
+let phone = "918958550249";
+
+let message =
+"🛍️ MINI STORE ORDER\n\n" +
+"Product: " + product + "\n" +
+"Price: " + price + "\n\n" +
+"I want to order this item.";
+
+let url =
+"https://wa.me/" + phone +
+"?text=" + encodeURIComponent(message);
+
+window.open(url,'_blank');
+
+}
+
+</script>
+
+</body>
+</html>
